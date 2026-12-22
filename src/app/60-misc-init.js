@@ -46,7 +46,7 @@ $('#btn-chal').addEventListener('click', openChallenges);
 $('#btn-tour').addEventListener('click', () => { closeWelcome(); startTour(); });
 const TOUR = [
   ['.palette', 'Devices', 'Drag a device onto the bench, or click it to drop it in a free spot. Hover a device in the list to see what it is for.'],
-  ['.canvaswrap', 'The bench', 'Drag from one device to another to cable them: Lightpath picks a patch cord or a fiber span for you. Click a fiber, then Cut this fiber, to see what breaks. Hover any device or cable for its power and OSNR.'],
+  ['.canvaswrap', 'The bench', 'To cable two devices, pick the Patch tool (inside a site) or the Fiber tool (between sites) at the top left, drag from one device to the other and choose the ports. With Select, dragging moves a device. Click a fiber, then Cut this fiber, to see what breaks. Hover any device or cable for its power and OSNR.'],
   ['#insp', 'The inspector', 'Whatever you select shows its settings here. Faults to inject (failed ports, dirty connectors) fold away at the bottom; Expert mode in the header shows the rarer settings.'],
   ['.svcbar', 'The service under test', 'The two transponders whose link the results describe, its status and a one-line reason. Click a transponder on the bench to make the results follow it. When something has an obvious fix, a button here offers it.'],
   ['#kpis', 'The verdict', 'Q margin is the headroom before the receiver loses the signal: positive is working, negative is not. Hover any reading for what it means.'],

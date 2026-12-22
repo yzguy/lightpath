@@ -119,6 +119,28 @@ class UI(unittest.TestCase):
         pg.wait_for_selector('.node')
         self.assertFalse(pg.locator('#welcome').is_visible(), 'the welcome card stays dismissed')
 
+    def test_tour_cabling_step_matches_the_tools(self):
+        """The tour tells a newcomer to cable with the Patch or Fiber tool: a Select drag only moves the device."""
+        pg = self.page
+        pg.click('#w-tour')
+        pg.locator('#tour .btn.primary').click()
+        text = pg.locator('#tour').inner_text()
+        self.assertIn('Patch tool', text)
+        self.assertIn('Fiber tool', text)
+        pg.keyboard.press('Escape')
+        before = self.links()
+        f, t = self.node('TRX-A1').bounding_box(), self.node('TRX-A2').bounding_box()
+        for tool, picker in [('fiber', True), ('select', False)]:
+            pg.click(f'.tool[data-tool="{tool}"]')
+            pg.mouse.move(f['x'] + f['width'] / 2, f['y'] + f['height'] / 2)
+            pg.mouse.down()
+            pg.mouse.move(t['x'] + t['width'] / 2, t['y'] + t['height'] / 2, steps=6)
+            pg.mouse.up()
+            pg.wait_for_timeout(150)
+            self.assertEqual(pg.locator('#portpick').is_visible(), picker, tool)
+            pg.keyboard.press('Escape')
+        self.assertEqual(self.links(), before)
+
     def test_every_scenario_loads(self):
         self.explore()
         keys = self.page.eval_on_selector_all('#preset option', 'os => os.map(o => o.value).filter(Boolean)')
